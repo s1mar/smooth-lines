@@ -338,6 +338,7 @@ function initAuthors(){
   if(multi) applyAuthor(ok?want:'*'); else {jauthor='*'; typeCounts()}
 }
 function authName(j){return j.aname||j.author||'Other'}
+var SHOW_UNCHECKED=false;
 function uncheckedTag(){
   var u=document.createElement('span'); u.className='unck'; u.textContent='unchecked';
   u.title='Not yet reviewed, may be garbled'; u.setAttribute('aria-label','Not yet reviewed, may be garbled'); return u;
@@ -345,7 +346,7 @@ function uncheckedTag(){
 function byline(j,el){
   el.textContent=''; var any=false;
   if(multi){var b=document.createElement('span'); b.className='badge by'; b.textContent=authName(j); el.appendChild(b); any=true}
-  if(j.audited===false){el.appendChild(uncheckedTag()); any=true}
+  if(SHOW_UNCHECKED&&j.audited===false){el.appendChild(uncheckedTag()); any=true}
   el.hidden=!any; $('meta').classList.toggle('by',any);
 }
 function emptyMsg(){
@@ -376,7 +377,7 @@ function renderList(){
     t.appendChild(s); t.appendChild(q);
     var dl=[j.date?fmtDate(j.date):'', likesTxt(j), multi?authName(j):''].filter(Boolean).join(' · ');
     if(dl||j.audited===false){var dd=document.createElement('span'); dd.className='d'; dd.textContent=dl;
-      if(j.audited===false) dd.appendChild(uncheckedTag());
+      if(SHOW_UNCHECKED&&j.audited===false) dd.appendChild(uncheckedTag());
       t.appendChild(dd)}
     var st=document.createElement('button'); st.className='star'; st.setAttribute('aria-label','Favorite');
     st.setAttribute('aria-pressed',favs[j.id]?'true':'false'); st.innerHTML=favs[j.id]?'&#9733;':'&#9734;';
